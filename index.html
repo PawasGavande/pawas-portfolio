@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pawas Gavande – Cloud Engineer</title>
-<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page, with an interactive wave-shaped delivery-pipeline card, hover effects, a certification wall with copyable IDs and a Reach Out contact form, an animated network-line background that reacts to the cursor, and a hobbies section. Also known as a developer or DevOps portfolio website.">
+<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page, with an interactive wave-shaped delivery-pipeline card, hover effects, a certification wall with copyable IDs and a Reach Out contact form, an animated network-line background that reacts to the cursor, a hobbies section and four selectable colour themes (light, dark, teal, violet). Also known as a developer or DevOps portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,6 +14,9 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1423;--surface:#121E31;--ink:#EAF0F8;--muted:#9AA8BF;--line:#243450;--accent:#F59E5B;--accent-ink:#1A0F05;--ok:#4ADE9B;--okbg:#10301F;--chip:#1A2940;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0B1423;--surface:#121E31;--ink:#EAF0F8;--muted:#9AA8BF;--line:#243450;--accent:#F59E5B;--accent-ink:#1A0F05;--ok:#4ADE9B;--okbg:#10301F;--chip:#1A2940;color-scheme:dark}
+:root[data-theme="teal"]{--bg:#060B13;--surface:#0E1722;--ink:#E6F1F5;--muted:#8CA0AE;--line:#1C2B3A;--accent:#2DD4BF;--accent-ink:#04201C;--ok:#4ADE9B;--okbg:#0F2A24;--chip:#14212E;color-scheme:dark}
+:root[data-theme="violet"]{--bg:#0E0B1A;--surface:#17132B;--ink:#EEEAFB;--muted:#A59FC4;--line:#2B2547;--accent:#A78BFA;--accent-ink:#14092E;--ok:#4ADE9B;--okbg:#122B28;--chip:#211B3C;color-scheme:dark}
+#theme .sd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:7px}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -203,7 +206,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   <div>
     <h1>Pawas Gavande</h1>
     <p class="role">Cloud Engineer</p>
-    <p class="lede">I build AWS infrastructure that stays up: multi-AZ architectures in Terraform, Kubernetes workloads with proper monitoring, and incident response that is automated and blameless. AWS Certified ×3, based in Pune.</p>
+    <p class="lede">I build AWS infrastructure that stays up: multi-AZ architectures in Terraform, Kubernetes workloads with proper monitoring, and incident response that is automated and blameless. AWS Certified 3x, based in Pune.</p>
     <div class="btns">
       <a class="btn p" href="#projects">See my projects</a>
       <a class='btn' href='#reach'>Reach out</a>
@@ -494,12 +497,11 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   });
   var r=document.documentElement,t=document.getElementById("theme");
   try{var s=localStorage.getItem("theme");if(s){r.setAttribute("data-theme",s);}}catch(e){}
-  t.addEventListener("click",function(){
-    var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
-    var n=dark?"light":"dark";
-    r.setAttribute("data-theme",n);
-    try{localStorage.setItem("theme",n);}catch(e){}
-  });
+  var TH=['light','dark','teal','violet'],TN=['Light','Dark','Teal','Violet'];
+  function cur(){var a=r.getAttribute('data-theme');if(TH.indexOf(a)<0){a=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}return a;}
+  function lab(){t.innerHTML='<span class="sd"></span>'+TN[TH.indexOf(cur())];}
+  t.addEventListener('click',function(){var n=TH[(TH.indexOf(cur())+1)%TH.length];r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}lab();});
+  lab();
 })();
 </script>
 </body>
