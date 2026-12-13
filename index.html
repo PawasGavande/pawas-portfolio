@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pawas Gavande – Cloud &amp; Site Reliability Engineer</title>
-<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud and site reliability engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page. Also known as a developer or DevOps portfolio website.">
+<title>Pawas Gavande – Cloud Engineer</title>
+<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page, with an interactive delivery-pipeline card, hover effects, a certification wall with copyable IDs and a Reach Out contact form. Also known as a developer or DevOps portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,6 +90,61 @@ section{padding:56px 0 8px}
 .pill.wip{background:var(--chip);color:var(--accent);align-self:flex-start}
 .pill.wip .dot{background:var(--accent)}
 .learn p{margin:0;color:var(--muted)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;margin-top:10px;padding:8px 10px 8px 16px;gap:4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav a.l{padding:7px 12px;border-radius:9px;transition:background .2s,color .2s,transform .2s}
+nav a.l:hover,nav a.l.on{background:var(--chip);color:var(--ink);transform:translateY(-1px)}
+nav a.l.on{box-shadow:inset 0 -2px 0 var(--accent)}
+nav a.cta,nav a.cta:hover,nav a.cta.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+nav a.cta:hover{filter:brightness(1.1)}
+#theme{transition:background .2s}#theme:hover{background:var(--chip)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.card,.cert,.status{position:relative}
+.card,.cert{transition:opacity .6s ease,transform .3s ease,border-color .25s,box-shadow .25s}
+.card:hover,.cert:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 36px -20px rgba(0,0,0,.5)}
+.card::after,.cert::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%)}
+.card:hover::after,.cert:hover::after{opacity:1}
+.chips span{transition:transform .2s,background .2s,color .2s;cursor:default}
+.chips span:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.btn{transition:transform .2s,border-color .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.p:hover{filter:brightness(1.1)}
+button.btn{font:inherit;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.status img{transition:transform .35s}.status img:hover{transform:scale(1.06) rotate(-2deg)}
+.rows div{transition:background .2s}.rows div:hover{background:var(--chip)}
+.path{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.ph,.lab,.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ph{margin-bottom:10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:grid;grid-template-columns:28px auto 1fr;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:10px;font-size:14px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.path li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--chip);color:var(--muted);transition:background .25s,color .25s}
+.path li span{color:var(--muted);font-size:13px;text-align:right}
+.path li.on{background:var(--chip);border-color:var(--accent);transform:translateX(4px)}
+.path li.on i{background:var(--accent);color:var(--accent-ink)}
+.path li.on span{color:var(--ink)}
+.vl{font-size:13px;font-weight:600;color:var(--ink);margin-top:8px}
+.vn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;padding:9px 10px;background:var(--chip);border:1px dashed var(--accent);border-radius:9px;font:600 14px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);word-break:break-all}
+.cp{flex:none;font:600 12px var(--body);padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.cp:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.eyebrow{color:var(--accent);margin-bottom:10px}
+.rg{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-top:6px}
+.lab{margin:16px 0 6px}.lab:first-child{margin-top:0}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{margin-bottom:14px}
+.rf label{display:block;font-size:13px;font-weight:600;margin:0 0 5px}
+.rf input,.rf textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;transition:border-color .2s,box-shadow .2s}
+.rf input:focus,.rf textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.rf textarea{min-height:120px;resize:vertical}
+.rf .err{border-color:#D33}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.topics button{font:inherit;font-size:13px;background:var(--chip);color:var(--ink);border:1px solid transparent;border-radius:99px;padding:5px 12px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.topics button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.topics button.on{background:var(--accent);color:var(--accent-ink)}
+#rfs{font-size:14px;color:var(--muted);margin:12px 0 0;min-height:1.4em}
+@media (max-width:760px){.rg,.f2{grid-template-columns:1fr}nav a.l{padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card,.cert,.path li{transition:none}}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:40px 0 48px}
 footer h2{margin-bottom:12px}
 footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -99,6 +154,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 </style>
 </head>
 <body>
+<div id='prog'></div>
 <div class="wrap">
 <nav>
   <a class="brand" href="#top">Pawas Gavande</a>
@@ -107,18 +163,18 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   <a class="l" href="#certs">Certifications</a>
   <a class="l" href="#learning">Learning</a>
   <a class="l" href="#more">Research</a>
-  <a class="l" href="#contact">Contact</a>
+  <a class='l cta' href='#reach'>Reach Out</a>
   <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
 </nav>
 
 <header class="hero" id="top">
   <div>
     <h1>Pawas Gavande</h1>
-    <p class="role">Associate Cloud Site Reliability Engineer</p>
+    <p class="role">Cloud Engineer</p>
     <p class="lede">I build AWS infrastructure that stays up: multi-AZ architectures in Terraform, Kubernetes workloads with proper monitoring, and incident response that is automated and blameless. AWS Certified ×3, based in Pune.</p>
     <div class="btns">
       <a class="btn p" href="#projects">See my projects</a>
-      <a class="btn" href="mailto:pawasgavande@gmail.com">Email me</a>
+      <a class='btn' href='#reach'>Reach out</a>
       <a class="btn" href="https://github.com/PawasGavande" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/pawas-gavande-459826258/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -137,8 +193,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
       <div><span>Observability and alerting</span><span>Operational</span></div>
       <div><span>CI/CD pipelines</span><span>Operational</span></div>
     </div>
-    <div class="bars" id="bars" aria-hidden="true"></div>
-    <div class="barcap"><span>Aug 2022</span><span>Learning and shipping, every month since</span></div>
+    <div class='path'><div class='ph'>Delivery path</div><ol id='path'><li tabindex='0'><i>1</i><b>Code</b><span>Git · GitHub</span></li><li tabindex='0'><i>2</i><b>Build</b><span>Docker · Helm</span></li><li tabindex='0'><i>3</i><b>Provision</b><span>Terraform · AWS</span></li><li tabindex='0'><i>4</i><b>Deploy</b><span>Kubernetes · GitHub Actions</span></li><li tabindex='0'><i>5</i><b>Observe</b><span>Prometheus · CloudWatch</span></li></ol></div>
   </aside>
 </header>
 
@@ -261,16 +316,33 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 </section>
 </div>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let’s talk</h2>
-    <p class="sub" style="margin:0">Hiring for a cloud, DevOps or SRE role? I’d like to hear about it.</p>
-    <div class="links">
-      <a class="btn p" href="mailto:pawasgavande@gmail.com">pawasgavande@gmail.com</a>
-      <a class="btn" href="https://github.com/PawasGavande" target="_blank" rel="noopener">github.com/PawasGavande</a>
-      <a class="btn" href="https://www.linkedin.com/in/pawas-gavande-459826258/" target="_blank" rel="noopener">LinkedIn</a>
+<footer id='reach'>
+  <div class='wrap'>
+    <div class='eyebrow'>Reach Out · Open to work · Replies in about a day</div>
+    <h2>Tell me what you’re building</h2>
+    <p class='sub'>A role, a project, or a conversation about cloud and reliability. Email is fastest. The form opens your mail app with everything filled in.</p>
+    <div class='rg'>
+      <aside class='card dir'>
+        <div class='lab'>Email</div>
+        <div class='vn'><span>pawasgavande@gmail.com</span><button class='cp' type='button' data-v='pawasgavande@gmail.com'>Copy</button></div>
+        <div class='lab'>Based in</div><div>Pune, India · UTC+5:30</div>
+        <div class='lab'>Elsewhere</div>
+        <div class='links'><a class='btn' href='https://github.com/PawasGavande' target='_blank' rel='noopener'>GitHub ↗</a><a class='btn' href='https://www.linkedin.com/in/pawas-gavande-459826258/' target='_blank' rel='noopener'>LinkedIn ↗</a></div>
+      </aside>
+      <form class='card rf' id='rf' novalidate>
+        <div class='lab'>Quick topic</div>
+        <div class='topics'><button type='button'>Job opportunity</button><button type='button'>Freelance project</button><button type='button'>Just saying hi</button></div>
+        <div class='f2'>
+          <div class='fld'><label for='fn'>Name *</label><input id='fn' name='name' autocomplete='name' placeholder='Jane Doe'></div>
+          <div class='fld'><label for='fe'>Email *</label><input id='fe' name='email' type='email' autocomplete='email' placeholder='jane@company.com'></div>
+        </div>
+        <div class='fld'><label for='fs'>Subject</label><input id='fs' name='subject' placeholder='What is this about?'></div>
+        <div class='fld'><label for='fm'>Message *</label><textarea id='fm' name='message' placeholder='A sentence or two about what you are working on.'></textarea></div>
+        <button class='btn p' type='submit'>Send message →</button>
+        <p id='rfs' role='status'></p>
+      </form>
     </div>
-    <p class="fine">© 2026 Pawas Gavande · Pune, India</p>
+    <p class='fine'>© 2026 Pawas Gavande · Pune, India</p>
   </div>
 </footer>
 
@@ -278,12 +350,12 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 (function(){
   var V="https://aws.amazon.com/verification";
   var aws=[
-    ["AWS Certified CloudOps Engineer – Associate","Issued Nov 9, 2026 · valid to Nov 9, 2029 · Score 970 / 1000 (pass mark 720)","113568186e2c4f72a2483e73ddd6b5f2"],
+    ["AWS Certified CloudOps Engineer – Associate","Issued Nov 9, 2026 · valid to Nov 9, 2029","113568186e2c4f72a2483e73ddd6b5f2"],
     ["AWS Certified Solutions Architect – Associate","Issued Jul 12, 2026 · valid to Jul 12, 2029","44deb3fdd75f4c6e94edebbdb60165c1"],
     ["AWS Certified Cloud Practitioner","Issued Jul 8, 2026 · valid to Jul 8, 2029","00255a88d11448ed9a23348289835f6b"]
   ];
   var other=[
-    ["Microsoft Certified: SQL AI Developer Associate","Microsoft",""],
+    ["Microsoft Certified: SQL AI Developer Associate","Microsoft · Issued Jul 13, 2026 · valid to Jul 14, 2027 · Certification no. B5C5F6-29A0FV","https://learn.microsoft.com/en-in/users/pawasgavande-6732/credentials/44fe98cb79d9b023"],
     ["AWS Academy Cloud Foundations","AWS Academy · 20 hours · 2025","https://www.credly.com/go/d4QEMrx3"],
     ["Data Fundamentals","IBM SkillsBuild · Mar 2026","https://www.credly.com/badges/53cfdbc2-81fe-4fb3-98c8-4d36ae70a86d"],
     ["Software Engineering Job Simulation","JPMorgan Chase &amp; Co. via Forage · Apr 2026",""],
@@ -293,16 +365,42 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
     ["SQL: A Practical Introduction for Querying Databases","IBM · Jul 2024","https://coursera.org/verify/UL44MQRLQWFB"],
     ["Foundations: Data, Data, Everywhere","Google · Jul 2024","https://coursera.org/verify/WW8YZ36SEEKD"]
   ];
+  var ids={'Microsoft Certified: SQL AI Developer Associate':'44FE98CB79D9B023','AWS Academy Cloud Foundations':'d4QEMrx3','Data Fundamentals':'53cfdbc2-81fe-4fb3-98c8-4d36ae70a86d','Software Engineering Job Simulation':'ydAynxc3hhyNjSzCq','Convolutional Neural Networks':'JBG8BHKU0Y77','Neural Networks and Deep Learning':'M3W9Z2KMQ5MZ','Object-Oriented Programming with Java':'ZT7KQXFNK8XX','SQL: A Practical Introduction for Querying Databases':'UL44MQRLQWFB','Foundations: Data, Data, Everywhere':'WW8YZ36SEEKD'};
   var a=document.getElementById("awsCerts"),o=document.getElementById("otherCerts");
   aws.forEach(function(c){
-    a.insertAdjacentHTML("beforeend",'<div class="cert aws"><b>'+c[0]+'</b><small>'+c[1]+'</small><div class="v"><small>Validation number</small><br><code>'+c[2]+'</code><br><a href="'+V+'" target="_blank" rel="noopener">Verify with AWS</a></div></div>');
+    a.insertAdjacentHTML("beforeend",'<div class="cert aws"><b>'+c[0]+'</b><small>'+c[1]+'</small><div class="v"><div class="vl">Validation number</div><div class="vn"><span>'+c[2]+'</span><button class="cp" type="button" data-v="'+c[2]+'">Copy</button></div><a href="'+V+'" target="_blank" rel="noopener">Verify with AWS</a></div></div>');
   });
   other.forEach(function(c){
-    o.insertAdjacentHTML("beforeend",'<div class="cert"><b>'+c[0]+'</b><small>'+c[1]+'</small>'+(c[2]?'<div class="v"><a href="'+c[2]+'" target="_blank" rel="noopener">Verify credential</a></div>':'')+'</div>');
+    o.insertAdjacentHTML("beforeend",'<div class="cert"><b>'+c[0]+'</b><small>'+c[1]+'</small>'+'<div class="v">'+(ids[c[0]]?'<div class="vl">Credential ID</div><div class="vn"><span>'+ids[c[0]]+'</span><button class="cp" type="button" data-v="'+ids[c[0]]+'">Copy</button></div>':'')+(c[2]?'<a href="'+c[2]+'" target="_blank" rel="noopener">Verify credential</a>':'')+'</div>'+'</div>');
   });
-  var b=document.getElementById("bars"),h="";
-  for(var i=0;i<48;i++){h+='<i'+(i<6?' class="g"':'')+'></i>';}
-  b.innerHTML=h;
+  var NL=String.fromCharCode(10);
+  var pl=document.querySelectorAll('#path li'),ix=0,hold=false;
+  function setOn(n){pl.forEach(function(x,j){x.classList.toggle('on',j===n);});ix=n;}
+  pl.forEach(function(x,j){x.addEventListener('mouseenter',function(){hold=true;setOn(j);});x.addEventListener('mouseleave',function(){hold=false;});x.addEventListener('focus',function(){hold=true;setOn(j);});x.addEventListener('blur',function(){hold=false;});});
+  setOn(0);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){if(!hold){setOn((ix+1)%pl.length);}},1800);}
+  var rv=document.querySelectorAll('.card,.cert,.tl .it,.ach li,section h2');
+  rv.forEach(function(el){el.classList.add('rv');});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.08});rv.forEach(function(el){io.observe(el);});}else{rv.forEach(function(el){el.classList.add('in');});}
+  document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.card,.cert');if(!c){return;}var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cp');if(!b){return;}var v=b.getAttribute('data-v');
+    function done(){var o2=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o2;},1400);}
+    function fb(){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(x){}t.remove();done();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,fb);}else{fb();}
+  });
+  var secs=['projects','experience','certs','learning','more','reach'],links={},prog=document.getElementById('prog');
+  document.querySelectorAll('nav a.l').forEach(function(l){links[l.getAttribute('href').slice(1)]=l;});
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?scrollY/max:0)+')';var cur='';secs.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*0.35){cur=id;}});Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur);});}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var rf=document.getElementById('rf');
+  rf.addEventListener('click',function(e){var t=e.target.closest('.topics button');if(!t){return;}rf.querySelectorAll('.topics button').forEach(function(x){x.classList.remove('on');});t.classList.add('on');rf.elements.subject.value=t.textContent;});
+  rf.addEventListener('submit',function(e){e.preventDefault();var f=rf.elements,ok=true,s=document.getElementById('rfs');
+    ['name','email','message'].forEach(function(k){var v=f[k].value.trim();var bad=!v;if(k==='email'){bad=v.indexOf('@')<1||v.indexOf('.',v.indexOf('@'))<0;}f[k].classList.toggle('err',bad);if(bad){ok=false;}});
+    if(!ok){s.textContent='Please add your name, a valid email and a message.';return;}
+    var body='Hi Pawas,'+NL+NL+f.message.value.trim()+NL+NL+f.name.value.trim()+' ('+f.email.value.trim()+')';
+    var a2=document.createElement('a');a2.href='mailto:pawasgavande@gmail.com?subject='+encodeURIComponent(f.subject.value.trim()||'Hello from your portfolio')+'&body='+encodeURIComponent(body);a2.target='_blank';a2.rel='noopener';document.body.appendChild(a2);a2.click();a2.remove();
+    s.textContent='Opening your email app with the message filled in. If nothing opens, email pawasgavande@gmail.com directly.';
+  });
   var r=document.documentElement,t=document.getElementById("theme");
   try{var s=localStorage.getItem("theme");if(s){r.setAttribute("data-theme",s);}}catch(e){}
   t.addEventListener("click",function(){
