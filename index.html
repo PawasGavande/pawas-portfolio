@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pawas Gavande – Cloud Engineer</title>
-<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page, with an interactive wave-shaped delivery-pipeline card, hover effects, a certification wall with copyable IDs and a Reach Out contact form, an animated network-line background that reacts to the cursor, a hobbies section and four selectable colour themes (light, dark, teal, violet). Also known as a developer or DevOps portfolio website.">
+<meta name="claude:search" content="Personal portfolio of Pawas Gavande, an AWS-certified cloud engineer. Shows projects in Terraform, Kubernetes and observability, work experience, a verified certification wall and publications. Styled like a service status page, with an interactive wave-shaped delivery-pipeline card, hover effects, a certification wall with copyable IDs and a Reach Out contact form, an animated network-line background that reacts to the cursor, a downloadable CV, a hobbies section and four selectable colour themes (light, dark, teal, violet). Also known as a developer or DevOps portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -140,6 +140,8 @@ button.btn{font:inherit;font-weight:600;font-size:15px;cursor:pointer;color:var(
 .hob .card:hover .ic{transform:scale(1.2) rotate(-6deg)}
 .hob h3{font-size:20px;margin:8px 0 4px}
 .hob p{margin:0;color:var(--muted);font-size:15px}
+nav a.cvb{border:1px solid var(--line)}
+nav a.cvb:hover{border-color:var(--accent)}
 .wave{position:relative;height:158px;margin:6px 0 0}
 .wave svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .wave path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -198,6 +200,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   <a class="l" href="#certs">Certifications</a>
   <a class="l" href="#learning">Learning</a>
   <a class="l" href="#more">Research</a>
+  <a class='l cvb' href='/_blob/fbd6f7d778be192189cc8566df29305a' target='_blank' rel='noopener'>Download CV</a>
   <a class='l cta' href='#reach'>Reach Out</a>
   <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
 </nav>
@@ -209,6 +212,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
     <p class="lede">I build AWS infrastructure that stays up: multi-AZ architectures in Terraform, Kubernetes workloads with proper monitoring, and incident response that is automated and blameless. AWS Certified 3x, based in Pune.</p>
     <div class="btns">
       <a class="btn p" href="#projects">See my projects</a>
+      <a class="btn" href="/_blob/fbd6f7d778be192189cc8566df29305a" target="_blank" rel="noopener">Download CV ↓</a>
       <a class='btn' href='#reach'>Reach out</a>
       <a class="btn" href="https://github.com/PawasGavande" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/pawas-gavande-459826258/" target="_blank" rel="noopener">LinkedIn</a>
